@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artemis & Artemis — Product & Visual Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            surface: '#F3EFE9',
+            ink: '#171717',
+            muted: '#66625C',
+            accent: '#FF4D12',
+            accentHover: '#E53E07',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #171717;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .editorial-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .float-delayed {
+      animation: floatDelayed 7s ease-in-out infinite 1.2s;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-8px) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(8px) rotate(var(--rot, 0deg)); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-accent selection:text-white">
+
+  <!-- Top Navigation: Works on Left, Brand Center -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-black/5">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="w-16 sm:w-20" aria-hidden="true"></div>
+
+      <a href="#" class="editorial-title text-2xl sm:text-3xl text-accent leading-none text-center">
+        Systems &amp; Sites
+      </a>
+
+      <div class="w-16 sm:w-20" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="pt-10 pb-16 sm:pt-14 sm:pb-20 text-center relative">
+      <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-md mx-auto mb-6">
+        <div
+          class="rounded-2xl overflow-hidden shadow-md border border-black/10 bg-surface float-slow"
+          style="--rot: -5deg; transform: rotate(-5deg);"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x320/EAE4D9/171717?text=Studio+Art';"
+            alt="Creative studio workspace"
+            class="w-full h-32 sm:h-40 object-cover"
+          />
+        </div>
+        <div
+          class="rounded-2xl overflow-hidden shadow-md border border-black/10 bg-surface float-delayed"
+          style="--rot: 5deg; transform: rotate(5deg);"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=600&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x320/FDE7D8/171717?text=Visual+System';"
+            alt="Visual design exploration"
+            class="w-full h-32 sm:h-40 object-cover"
+          />
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base text-muted font-medium mb-2">This is Artemis</p>
+
+      <h1 class="editorial-title text-5xl sm:text-7xl text-ink leading-[0.98] mb-4">
+        Product &amp;<br />
+        <span class="italic">Visual Designer</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-8">
+        startups can count on!
+      </p>
+
+      <div class="flex items-center justify-center gap-3">
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-accent/25 transition active:scale-95"
+        >
+          <span>Get Started</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="#works"
+          class="inline-flex items-center justify-center bg-surface hover:bg-black/10 text-ink font-medium text-sm sm:text-base px-5 py-3.5 rounded-full transition active:scale-95"
+        >
+          Explore Work
+        </a>
+      </div>
+    </section>
+
+    <!-- Design in Action Section -->
+    <section id="works" class="py-10 sm:py-14">
+      <div class="text-center mb-10">
+        <h2 class="editorial-title text-4xl sm:text-6xl text-ink mb-2">Design in action</h2>
+        <p class="text-sm sm:text-base text-muted max-w-md mx-auto">
+          Crafting functional, stunning products with founders.
+        </p>
+      </div>
+
+      <div id="sections-container" class="space-y-8"></div>
+
+      <div class="mt-8 text-center">
+        <button
+          id="load-more-btn"
+          type="button"
+          onclick="toggleMoreSections()"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-surface hover:bg-black/10 text-ink font-semibold text-sm transition active:scale-95"
+        >
+          Load More
+        </button>
+      </div>
+    </section>
+
+    <!-- What I Bring to the Table -->
+    <section class="py-12 sm:py-16 text-center">
+      <h2 class="editorial-title text-4xl sm:text-6xl text-ink mb-2">What I bring to the table</h2>
+      <p class="text-sm sm:text-base text-muted max-w-md mx-auto mb-8">
+        Digital experiences that engage users and help your startup stand out from day one.
+      </p>
+
+      <div class="flex flex-col items-center gap-3 max-w-md mx-auto">
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm -rotate-2">
+          Product Design
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm rotate-2">
+          User Experience Design
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm -rotate-1">
+          User Interface Design
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm rotate-1">
+          Design Systems
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm -rotate-2">
+          User Research
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm rotate-2">
+          Branding
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm -rotate-1">
+          Visual Design
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm rotate-1">
+          Pitch Deck Design
+        </span>
+        <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm -rotate-2">
+          Framer Development
+        </span>
+      </div>
+    </section>
+
+    <!-- Brands Marquee -->
+    <section class="py-8 border-y border-black/10 overflow-hidden">
+      <p class="text-center text-xs font-semibold uppercase tracking-widest text-muted mb-5">
+        Brands I've worked with
+      </p>
+      <div class="animate-marquee items-center gap-10">
+        <div class="flex items-center gap-10 text-xl sm:text-2xl font-bold text-ink/70 shrink-0">
+          <span>FinFlow</span>
+          <span>•</span>
+          <span>LaunchPad</span>
+          <span>•</span>
+          <span>HealthSync</span>
+          <span>•</span>
+          <span>TalentBridge</span>
+          <span>•</span>
+          <span>Zable</span>
+          <span>•</span>
+        </div>
+        <div class="flex items-center gap-10 text-xl sm:text-2xl font-bold text-ink/70 shrink-0" aria-hidden="true">
+          <span>FinFlow</span>
+          <span>•</span>
+          <span>LaunchPad</span>
+          <span>•</span>
+          <span>HealthSync</span>
+          <span>•</span>
+          <span>TalentBridge</span>
+          <span>•</span>
+          <span>Zable</span>
+          <span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-14 sm:py-20">
+      <div class="text-center mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-surface border border-black/10 mx-auto mb-4 flex items-center justify-center text-xl">
+          📞
+        </div>
+        <h2 class="editorial-title text-4xl sm:text-6xl text-ink mb-2">
+          Ready to build something amazing?
+        </h2>
+        <p class="text-sm sm:text-base text-muted">
+          I'd love to connect with you!
+        </p>
+      </div>
+
+      <form
+        id="contact-form"
+        onsubmit="handleContactSubmit(event)"
+        class="bg-surface border border-black/10 rounded-3xl p-5 sm:p-8 space-y-4 shadow-sm"
+      >
+        <div>
+          <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            Your Name
+          </label>
+          <input
+            id="sender-name"
+            type="text"
+            required
+            placeholder="Enter your name"
+            class="w-full px-4 py-3 rounded-2xl bg-cream border border-black/15 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent text-sm sm:text-base"
+          />
+        </div>
+
+        <div>
+          <label for="sender-mobile" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            Mobile Number
+          </label>
+          <input
+            id="sender-mobile"
+            type="tel"
+            required
+            placeholder="Enter your mobile number"
+            class="w-full px-4 py-3 rounded-2xl bg-cream border border-black/15 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent text-sm sm:text-base"
+          />
+        </div>
+
+        <div>
+          <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            Email ID
+          </label>
+          <input
+            id="sender-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-2xl bg-cream border border-black/15 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent text-sm sm:text-base"
+          />
+        </div>
+
+        <div>
+          <label for="sender-description" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+            Description <span class="normal-case font-normal text-muted/80">(Optional)</span>
+          </label>
+          <textarea
+            id="sender-description"
+            rows="3"
+            placeholder="Tell me briefly about what you're building..."
+            class="w-full px-4 py-3 rounded-2xl bg-cream border border-black/15 text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent text-sm sm:text-base resize-y"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-full bg-accent hover:bg-accentHover text-white font-semibold text-sm sm:text-base shadow-lg shadow-accent/20 transition active:scale-[0.99]"
+        >
+          Send Message
+        </button>
+
+        <p class="text-center text-xs sm:text-sm text-muted pt-1">
+          Can you drop your details above? Once you send a message, I will call back shortly.
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-black/10 py-8 px-4 text-center text-xs sm:text-sm text-muted">
+    <p class="editorial-title text-2xl text-accent mb-1">Artemis &amp; Artemis</p>
+    <p>© 2026 Designed by Neueframe</p>
+  </footer>
+
+  <!-- Preview Modal -->
+  <div
+    id="preview-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="preview-modal-title"
+  >
+    <div class="bg-cream border border-black/15 rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-black/10 bg-surface">
+        <h3 id="preview-modal-title" class="text-lg sm:text-xl font-bold text-ink">Preview</h3>
+        <button
+          type="button"
+          onclick="closePreviewModal()"
+          class="w-9 h-9 rounded-full bg-cream hover:bg-black/10 flex items-center justify-center text-ink font-semibold transition"
+          aria-label="Close Preview"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="preview-blocks-container" class="p-5 sm:p-6 overflow-y-auto space-y-8"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-xl"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. DESIGN IN ACTION SECTIONS & SEPARATE PREVIEW BLOCKS
+    // Edit cardPhotoUrl, heading, description, and previewBlocks here.
+    // =========================================================================
+    const designSections = [
+      {
+        id: 'section1',
+        showInitially: true,
+        cardPhotoUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+        heading: 'Section One — FinFlow',
+        description: 'FinFlow needed an expense tracking platform for startup teams with tight budgets.',
+        previewBlocks: [
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 1',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-one-block-1'
+          },
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 2',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-one-block-2'
+          }
+        ]
+      },
+      {
+        id: 'section2',
+        showInitially: true,
+        cardPhotoUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
+        heading: 'Section Two — LaunchPad',
+        description: 'LaunchPad wanted a website builder for founders without coding skills.',
+        previewBlocks: [
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 1',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-two-block-1'
+          },
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 2',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-two-block-2'
+          }
+        ]
+      },
+      {
+        id: 'section3',
+        showInitially: true,
+        cardPhotoUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
+        heading: 'Section Three — HealthSync',
+        description: 'HealthSync aimed to provide startup teams accessible telehealth for busy employees.',
+        previewBlocks: [
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 1',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-three-block-1'
+          },
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 2',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-three-block-2'
+          }
+        ]
+      },
+      {
+        id: 'section4',
+        showInitially: true,
+        cardPhotoUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+        heading: 'Section Four — TalentBridge',
+        description: 'TalentBridge aimed to create a hiring platform for startups scaling rapidly.',
+        previewBlocks: [
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 1',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-four-block-1'
+          },
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 2',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-four-block-2'
+          }
+        ]
+      },
+      {
+        id: 'section5',
+        showInitially: false,
+        cardPhotoUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80',
+        heading: 'Section Five — Zable',
+        description: 'Streamlined visual identity and product interface for modern fintech teams.',
+        previewBlocks: [
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 1',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-five-block-1'
+          },
+          {
+            photoUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',
+            blockHeader: 'Block 2',
+            text: 'Hi guys',
+            demoWebsiteUrl: 'https://example.com/section-five-block-2'
+          }
+        ]
+      }
+    ];
+
+    let showingAllSections = false;
+
+    function renderSections() {
+      const container = document.getElementById('sections-container');
+      const visibleItems = showingAllSections
+        ? designSections
+        : designSections.filter((item) => item.showInitially);
+
+      container.innerHTML = visibleItems
+        .map(
+          (sec) => `
+          <article class="bg-surface border border-black/10 rounded-3xl overflow-hidden shadow-sm">
+            <div class="w-full h-56 sm:h-72 bg-black/5 overflow-hidden">
+              <img
+                src="${sec.cardPhotoUrl}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x450/EAE4D9/171717?text=${encodeURIComponent(sec.heading)}';"
+                alt="${sec.heading}"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 sm:p-7">
+              <h3 class="text-xl sm:text-2xl font-bold text-ink mb-2">${sec.heading}</h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">${sec.description}</p>
+              <button
+                type="button"
+                onclick="openPreview('${sec.id}')"
+                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-ink hover:bg-black/80 text-white text-xs sm:text-sm font-semibold transition active:scale-95"
+              >
+                <span>Preview</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (designSections.some((item) => !item.showInitially)) {
+        loadMoreBtn.textContent = showingAllSections ? 'Show Less' : 'Load More';
+      } else {
+        loadMoreBtn.style.display = 'none';
+      }
+    }
+
+    function toggleMoreSections() {
+      showingAllSections = !showingAllSections;
+      renderSections();
+    }
+
+    function openPreview(sectionId) {
+      const sec = designSections.find((item) => item.id === sectionId);
+      if (!sec) return;
+
+      const modal = document.getElementById('preview-modal');
+      const titleEl = document.getElementById('preview-modal-title');
+      const blocksContainer = document.getElementById('preview-blocks-container');
+
+      titleEl.textContent = 'Preview';
+
+      blocksContainer.innerHTML = sec.previewBlocks
+        .map(
+          (block) => `
+          <div class="bg-surface border border-black/10 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="w-full h-48 sm:h-60 rounded-xl overflow-hidden bg-black/5">
+              <img
+                src="${block.photoUrl}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x450/EAE4D9/171717?text=${encodeURIComponent(block.blockHeader)}';"
+                alt="${block.blockHeader}"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-sm font-bold text-ink">${block.blockHeader}</h4>
+            <p class="text-sm text-muted">${block.text}</p>
+            <div>
+              <a
+                href="${block.demoWebsiteUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent hover:bg-accentHover text-white text-xs sm:text-sm font-semibold transition active:scale-95"
+              >
+                <span>Demo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('preview-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closePreviewModal();
+      }
+    });
+
+    // =========================================================================
+    // 2. WHATSAPP NUMBER & FORM SUBMISSION
+    // Change whatsappNumber below (country code + number, no + or spaces).
+    // =========================================================================
+    const whatsappNumber = '919876543210';
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('sender-name').value.trim();
+      const mobile = document.getElementById('sender-mobile').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const description = document.getElementById('sender-description').value.trim();
+
+      const cleanNumber = whatsappNumber.replace(/\D/g, '');
+      if (!cleanNumber) {
+        showToast('Please set a valid WhatsApp number in the code.');
+        return;
+      }
+
+      const messageLines = [
+        '*Artemis & Artemis*',
+        `Name: ${name}`,
+        `Mobile Number: ${mobile}`,
+        `Email ID: ${email}`,
+        `Description: ${description || 'N/A'}`
+      ];
+
+      const encodedMessage = encodeURIComponent(messageLines.join('\n'));
+      const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodedMessage}`;
+
+      showToast(`Opening WhatsApp for ${name}...`);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      document.getElementById('contact-form').reset();
+    }
+
+    // Initial render
+    renderSections();
+  </script>
+</body>
+</html>
