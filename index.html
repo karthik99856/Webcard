@@ -77,7 +77,7 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="w-16 sm:w-20" aria-hidden="true"></div>
 
-      <a href="#" class="editorial-title text-2xl sm:text-3xl text-accent leading-none text-center">
+      <a id="header-brand-title" href="#" class="editorial-title text-2xl sm:text-3xl text-accent leading-none text-center">
         Systems &amp; Sites
       </a>
 
@@ -95,6 +95,7 @@
           style="--rot: -5deg; transform: rotate(-5deg);"
         >
           <img
+            id="hero-img-left"
             src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
             onerror="this.onerror=null;this.src='https://placehold.co/400x320/EAE4D9/171717?text=Studio+Art';"
             alt="Creative studio workspace"
@@ -106,6 +107,7 @@
           style="--rot: 5deg; transform: rotate(5deg);"
         >
           <img
+            id="hero-img-right"
             src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=600&q=80"
             onerror="this.onerror=null;this.src='https://placehold.co/400x320/FDE7D8/171717?text=Visual+System';"
             alt="Visual design exploration"
@@ -152,17 +154,6 @@
       </div>
 
       <div id="sections-container" class="space-y-8"></div>
-
-      <div class="mt-8 text-center">
-        <button
-          id="load-more-btn"
-          type="button"
-          onclick="toggleMoreSections()"
-          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-surface hover:bg-black/10 text-ink font-semibold text-sm transition active:scale-95"
-        >
-          Load More
-        </button>
-      </div>
     </section>
 
     <!-- What I Bring to the Table -->
@@ -200,39 +191,6 @@
         <span class="px-5 py-2.5 rounded-full bg-surface border border-black/10 text-sm sm:text-base font-medium shadow-sm -rotate-2">
           Framer Development
         </span>
-      </div>
-    </section>
-
-    <!-- Brands Marquee -->
-    <section class="py-8 border-y border-black/10 overflow-hidden">
-      <p class="text-center text-xs font-semibold uppercase tracking-widest text-muted mb-5">
-        Brands I've worked with
-      </p>
-      <div class="animate-marquee items-center gap-10">
-        <div class="flex items-center gap-10 text-xl sm:text-2xl font-bold text-ink/70 shrink-0">
-          <span>FinFlow</span>
-          <span>•</span>
-          <span>LaunchPad</span>
-          <span>•</span>
-          <span>HealthSync</span>
-          <span>•</span>
-          <span>TalentBridge</span>
-          <span>•</span>
-          <span>Zable</span>
-          <span>•</span>
-        </div>
-        <div class="flex items-center gap-10 text-xl sm:text-2xl font-bold text-ink/70 shrink-0" aria-hidden="true">
-          <span>FinFlow</span>
-          <span>•</span>
-          <span>LaunchPad</span>
-          <span>•</span>
-          <span>HealthSync</span>
-          <span>•</span>
-          <span>TalentBridge</span>
-          <span>•</span>
-          <span>Zable</span>
-          <span>•</span>
-        </div>
       </div>
     </section>
 
@@ -360,13 +318,24 @@
 
   <script>
     // =========================================================================
-    // 1. DESIGN IN ACTION SECTIONS & SEPARATE PREVIEW BLOCKS
-    // Edit cardPhotoUrl, heading, description, and previewBlocks here.
+    // 1. ALL SETTINGS IN ONE PLACE (HEADER TITLE, HERO IMAGES, WHATSAPP, SECTIONS)
     // =========================================================================
+    const siteConfig = {
+      // పైన హెడర్ టెక్స్ట్ ఇక్కడ మార్చుకోండి
+      headerTitle: 'Systems & Sites',
+
+      // పైన ఉన్న 2 హీరో ఇమేజ్ URLs ఇక్కడ మార్చుకోండి
+      heroLeftImageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80',
+      heroRightImageUrl: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=600&q=80',
+
+      // మీ WhatsApp నంబర్ (కంట్రీ కోడ్‌తో సహా, + లేదా స్పేస్ లేకుండా ఉదా: 919876543210)
+      whatsappNumber: '919876543210',
+      whatsappHeading: 'Systems & Sites'
+    };
+
     const designSections = [
       {
         id: 'section1',
-        showInitially: true,
         cardPhotoUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
         heading: 'Section One — FinFlow',
         description: 'FinFlow needed an expense tracking platform for startup teams with tight budgets.',
@@ -387,7 +356,6 @@
       },
       {
         id: 'section2',
-        showInitially: true,
         cardPhotoUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
         heading: 'Section Two — LaunchPad',
         description: 'LaunchPad wanted a website builder for founders without coding skills.',
@@ -408,7 +376,6 @@
       },
       {
         id: 'section3',
-        showInitially: true,
         cardPhotoUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
         heading: 'Section Three — HealthSync',
         description: 'HealthSync aimed to provide startup teams accessible telehealth for busy employees.',
@@ -429,7 +396,6 @@
       },
       {
         id: 'section4',
-        showInitially: true,
         cardPhotoUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
         heading: 'Section Four — TalentBridge',
         description: 'TalentBridge aimed to create a hiring platform for startups scaling rapidly.',
@@ -447,39 +413,20 @@
             demoWebsiteUrl: 'https://example.com/section-four-block-2'
           }
         ]
-      },
-      {
-        id: 'section5',
-        showInitially: false,
-        cardPhotoUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80',
-        heading: 'Section Five — Zable',
-        description: 'Streamlined visual identity and product interface for modern fintech teams.',
-        previewBlocks: [
-          {
-            photoUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
-            blockHeader: 'Block 1',
-            text: 'Hi guys',
-            demoWebsiteUrl: 'https://example.com/section-five-block-1'
-          },
-          {
-            photoUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',
-            blockHeader: 'Block 2',
-            text: 'Hi guys',
-            demoWebsiteUrl: 'https://example.com/section-five-block-2'
-          }
-        ]
       }
-    ];
-
-    let showingAllSections = false;
+    function applySiteConfig() {
+      const headerEl = document.getElementById('header-brand-title');
+      const leftImg = document.getElementById('hero-img-left');
+      const rightImg = document.getElementById('hero-img-right');
+      if (headerEl && siteConfig.headerTitle) headerEl.textContent = siteConfig.headerTitle;
+      if (leftImg && siteConfig.heroLeftImageUrl) leftImg.src = siteConfig.heroLeftImageUrl;
+      if (rightImg && siteConfig.heroRightImageUrl) rightImg.src = siteConfig.heroRightImageUrl;
+    }
 
     function renderSections() {
       const container = document.getElementById('sections-container');
-      const visibleItems = showingAllSections
-        ? designSections
-        : designSections.filter((item) => item.showInitially);
 
-      container.innerHTML = visibleItems
+      container.innerHTML = designSections
         .map(
           (sec) => `
           <article class="bg-surface border border-black/10 rounded-3xl overflow-hidden shadow-sm">
@@ -507,18 +454,6 @@
         `
         )
         .join('');
-
-      const loadMoreBtn = document.getElementById('load-more-btn');
-      if (designSections.some((item) => !item.showInitially)) {
-        loadMoreBtn.textContent = showingAllSections ? 'Show Less' : 'Load More';
-      } else {
-        loadMoreBtn.style.display = 'none';
-      }
-    }
-
-    function toggleMoreSections() {
-      showingAllSections = !showingAllSections;
-      renderSections();
     }
 
     function openPreview(sectionId) {
@@ -579,12 +514,6 @@
       }
     });
 
-    // =========================================================================
-    // 2. WHATSAPP NUMBER & FORM SUBMISSION
-    // Change whatsappNumber below (country code + number, no + or spaces).
-    // =========================================================================
-    const whatsappNumber = '919876543210';
-
     function showToast(message) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -603,14 +532,14 @@
       const email = document.getElementById('sender-email').value.trim();
       const description = document.getElementById('sender-description').value.trim();
 
-      const cleanNumber = whatsappNumber.replace(/\D/g, '');
+      const cleanNumber = siteConfig.whatsappNumber.replace(/\D/g, '');
       if (!cleanNumber) {
-        showToast('Please set a valid WhatsApp number in the code.');
+        showToast('Please set a valid WhatsApp number in siteConfig.');
         return;
       }
 
       const messageLines = [
-        '*Artemis & Artemis*',
+        `*${siteConfig.whatsappHeading}*`,
         `Name: ${name}`,
         `Mobile Number: ${mobile}`,
         `Email ID: ${email}`,
@@ -626,6 +555,7 @@
     }
 
     // Initial render
+    applySiteConfig();
     renderSections();
   </script>
 </body>
